@@ -1,0 +1,47 @@
+# Scraper configuration
+
+# Backend API endpoint
+backend_url: "http://localhost:8000"
+
+# Rate limiting (seconds between requests)
+rate_limit_seconds: 2
+
+# News sources to scrape
+news_sources:
+  english:
+    - domain: "reuters.com"
+      rss_feed: "https://www.reuters.com/rssfeed/worldNews"
+    - domain: "bbc.com"
+      rss_feed: "https://feeds.bbci.co.uk/news/world/rss.xml"
+    - domain: "apnews.com"
+      rss_feed: "https://rsshub.app/apnews/topics/apf-topnews"
+
+  arabic:
+    - domain: "aljazeera.net"
+      rss_feed: "https://www.aljazeera.net/xml/rss/all.xml"
+    - domain: "alarabiya.net"
+      rss_feed: "https://www.alarabiya.net/rss"
+
+# Social media configuration (placeholders)
+social_media:
+  twitter:
+    enabled: false
+    api_key: "${TWITTER_API_KEY}"
+    api_secret: "${TWITTER_API_SECRET}"
+    bearer_token: "${TWITTER_BEARER_TOKEN}"
+
+  reddit:
+    enabled: false
+    client_id: "${REDDIT_CLIENT_ID}"
+    client_secret: "${REDDIT_CLIENT_SECRET}"
+    user_agent: "MisinfoDetector/1.0"
+
+  telegram:
+    enabled: false
+    api_id: "${TELEGRAM_API_ID}"
+    api_hash: "${TELEGRAM_API_HASH}"
+
+# Scraping schedule (for cron or Airflow)
+schedule:
+  news_scraping: "0 */6 * * *" # Every 6 hours
+  social_media: "0 */2 * * *" # Every 2 hours

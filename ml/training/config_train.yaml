@@ -1,0 +1,31 @@
+# Training configuration for misinformation detection
+
+model:
+  name: "xlm-roberta-base" # or "aubmindlab/bert-base-arabertv2" for Arabic-specific
+  max_length: 512
+
+training:
+  batch_size: 8
+  epochs: 5
+  learning_rate: 2e-5
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  gradient_accumulation_steps: 2
+
+# Class labels
+labels:
+  - "misinformation"
+  - "propaganda"
+  - "satire"
+  - "neutral"
+
+# Data paths
+data:
+  train_path: "ml/data/train.csv"
+  val_path: "ml/data/val.csv"
+  test_path: "ml/data/test.csv"
+
+# Output
+output:
+  model_dir: "./models/multilingual_classifier"
+  logs_dir: "./logs/training"

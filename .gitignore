@@ -1,0 +1,63 @@
+# At root level: .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Environment
+.env
+.env.local
+.env.example
+
+# Logs
+logs/
+*.log
+
+# Models (large files)
+models/*.bin
+models/*.pt
+models/*.pth
+models/*.safetensors
+
+# Data
+ml/data/raw/*
+ml/data/processed/*
+!ml/data/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Docker
+.dockerignore
+
+# MongoDB data
+mongodb_data/
